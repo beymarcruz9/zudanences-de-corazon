@@ -22,9 +22,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sikurisVideo = document.getElementById('sikuris-video');
   const rsvpForm = document.getElementById('rsvp-form');
-  const calendarBtn = document.getElementById('calendar-btn');
   const shareBtn = document.getElementById('share-btn');
   const toastEl = document.getElementById('toast');
+
+  /* =========================================================
+     0. PERSONALIZACIÓN POR INVITADO (?invitado=...&pases=...)
+     ========================================================= */
+  const urlParams = new URLSearchParams(window.location.search);
+  const rawGuestParam = (urlParams.get('invitado') || '').trim().replace(/\s+/g, ' ');
+  const rawPassesParam = (urlParams.get('pases') || '').trim();
+
+  if (rawGuestParam) {
+    const envelopeEyebrow = document.getElementById('envelope-eyebrow');
+    const envelopeGuestName = document.getElementById('envelope-guest-name');
+    const guestBanner = document.getElementById('guest-banner');
+    const guestBannerName = document.getElementById('guest-banner-name');
+    const guestBannerPasses = document.getElementById('guest-banner-passes');
+    const rsvpNameInput = document.getElementById('guest-name');
+    const rsvpCountSelect = document.getElementById('guest-count');
+
+    if (envelopeEyebrow) envelopeEyebrow.textContent = 'Invitación especial para:';
+    if (envelopeGuestName) envelopeGuestName.textContent = rawGuestParam;
+
+    if (guestBanner && guestBannerName) {
+      guestBannerName.textContent = rawGuestParam;
+      guestBanner.hidden = false;
+    }
+
+    if (rawPassesParam && guestBannerPasses) {
+      const passLabel =
+        rawPassesParam === '1'
+          ? '1 persona'
+          : rawPassesParam === '5'
+            ? '5 o más personas'
+            : `${rawPassesParam} personas`;
+      guestBannerPasses.textContent = `Pase reservado para: ${passLabel}`;
+      guestBannerPasses.hidden = false;
+
+      if (rsvpCountSelect) {
+        const matchingOption = Array.from(rsvpCountSelect.options).find(
+          (opt) => opt.value === passLabel
+        );
+        if (matchingOption) {
+          rsvpCountSelect.value = passLabel;
+        }
+      }
+    }
+
+    if (rsvpNameInput && !rsvpNameInput.value) {
+      rsvpNameInput.value = rawGuestParam;
+    }
+  }
 
   let toastTimer = null;
   function showToast(message) {
@@ -224,44 +272,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* =========================================================
-     5. GUARDAR EN CALENDARIO (.ICS) Y COMPARTIR
+     5. COMPARTIR INVITACIÓN GENERAL (SIN MEZCLAR NOMBRES)
      ========================================================= */
-  calendarBtn?.addEventListener('click', () => {
-    const eventYear = targetDate.getFullYear();
-    // 10:00 AM UTC-4 = 14:00 UTC | 23:00 PM UTC-4 = 03:00 UTC del día 26
-    const icsContent = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Grupo Zudanences de Corazon//Fiesta del Nino//ES',
-      'BEGIN:VEVENT',
-      `UID:fiesta-del-nino-${eventYear}@zudanencesdecorazon`,
-      `DTSTAMP:${eventYear}1201T120000Z`,
-      `DTSTART:${eventYear}1225T140000Z`,
-      `DTEND:${eventYear}1226T030000Z`,
-      'SUMMARY:Fiesta del Niño — Grupo Zudañences de Corazón ❤️',
-      'DESCRIPTION:10:00 AM Misa (Iglesia San Juan Bautista) | 11:00 AM Recorrido con Sikuris Intocables | 13:00 PM Chocolatada con Minis Zudañences de Corazón | 14:00 PM Almuerzo | 16:00 PM Fiesta Bailable con Zonqhoy Bolivia y Grupo Zuyawar.',
-      'LOCATION:Salón Copa, Calle Padilla #45, Zudañez - Sucre, Bolivia',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Fiesta-del-Nino-Zudanez.ics';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    showToast('Evento descargado para tu calendario');
-  });
+  function getCleanPublicUrl() {
+    try {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.search = '';
+      cleanUrl.hash = '';
+      return cleanUrl.toString();
+    } catch {
+      return window.location.href.split('?')[0].split('#')[0];
+    }
+  }
 
   shareBtn?.addEventListener('click', async () => {
+    const publicUrl = getCleanPublicUrl();
     const shareData = {
       title: 'Fiesta del Niño — Grupo Zudañences de Corazón ❤️',
       text: 'Te invitamos a celebrar la Fiesta del Niño este 25 de diciembre en Zudañez – Sucre (Salón Copa, Calle Padilla #45).',
-      url: window.location.href
+      url: publicUrl
     };
 
     if (navigator.share) {
@@ -275,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (navigator.clipboard?.writeText) {
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(publicUrl);
         showToast('Enlace de invitación copiado al portapapeles');
         return;
       } catch {
