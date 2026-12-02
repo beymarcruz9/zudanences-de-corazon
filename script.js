@@ -1,0 +1,343 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const envelopeGate = document.getElementById('envelope-gate');
+  const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+  const invitationMain = document.getElementById('invitation-main');
+  const floatingPlayer = document.getElementById('floating-player');
+
+  const bgMusic = document.getElementById('bg-music');
+  const musicPlayBtn = document.getElementById('music-play-btn');
+  const musicPlayLabel = document.getElementById('music-play-label');
+  const iconPlay = document.getElementById('icon-play');
+  const iconPause = document.getElementById('icon-pause');
+  const musicSeek = document.getElementById('music-seek');
+  const musicVolume = document.getElementById('music-volume');
+  const musicCurrentTime = document.getElementById('music-current-time');
+  const musicDuration = document.getElementById('music-duration');
+  const musicDisc = document.getElementById('music-disc');
+  const equalizer = document.getElementById('equalizer');
+
+  const floatingToggleBtn = document.getElementById('floating-toggle-btn');
+  const floatingDisc = document.getElementById('floating-disc');
+  const floatingStatus = document.getElementById('floating-status');
+
+  const sikurisVideo = document.getElementById('sikuris-video');
+  const rsvpForm = document.getElementById('rsvp-form');
+  const calendarBtn = document.getElementById('calendar-btn');
+  const shareBtn = document.getElementById('share-btn');
+  const toastEl = document.getElementById('toast');
+
+  let toastTimer = null;
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 3200);
+  }
+
+  /* =========================================================
+     1. APERTURA DEL SOBRE DE INVITACIÓN
+     ========================================================= */
+  if (bgMusic) {
+    bgMusic.volume = Number(musicVolume?.value ?? 0.75);
+  }
+
+  function updateMusicUI(isPlaying) {
+    if (iconPlay) iconPlay.hidden = isPlaying;
+    if (iconPause) iconPause.hidden = !isPlaying;
+    if (musicPlayLabel) {
+      musicPlayLabel.textContent = isPlaying ? 'Pausar Música' : 'Reproducir Música';
+    }
+    if (musicDisc) musicDisc.classList.toggle('is-playing', isPlaying);
+    if (equalizer) equalizer.classList.toggle('is-playing', isPlaying);
+    if (floatingDisc) floatingDisc.classList.toggle('is-playing', isPlaying);
+    if (floatingStatus) floatingStatus.textContent = isPlaying ? 'Reproduciendo' : 'Pausado';
+  }
+
+  function tryPlayMusic() {
+    if (!bgMusic) return;
+    const playPromise = bgMusic.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => updateMusicUI(true))
+        .catch(() => updateMusicUI(false));
+    }
+  }
+
+  function toggleMusic() {
+    if (!bgMusic) return;
+    if (bgMusic.paused) {
+      if (sikurisVideo && !sikurisVideo.paused) {
+        sikurisVideo.pause();
+      }
+      tryPlayMusic();
+    } else {
+      bgMusic.pause();
+      updateMusicUI(false);
+    }
+  }
+
+  openEnvelopeBtn?.addEventListener('click', () => {
+    envelopeGate.classList.add('is-opening');
+    document.body.classList.remove('gate-active');
+    invitationMain.hidden = false;
+    floatingPlayer.hidden = false;
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    tryPlayMusic();
+
+    setTimeout(() => {
+      envelopeGate.style.display = 'none';
+    }, 850);
+  });
+
+  musicPlayBtn?.addEventListener('click', toggleMusic);
+  floatingToggleBtn?.addEventListener('click', toggleMusic);
+
+  // Pausar música de fondo si se reproduce el video de Sikuris Intocables
+  sikurisVideo?.addEventListener('play', () => {
+    if (bgMusic && !bgMusic.paused) {
+      bgMusic.pause();
+      updateMusicUI(false);
+    }
+  });
+
+  /* =========================================================
+     2. CONTROLES DE PROGRESO Y VOLUMEN DE AUDIO
+     ========================================================= */
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  bgMusic?.addEventListener('loadedmetadata', () => {
+    if (musicDuration) musicDuration.textContent = formatTime(bgMusic.duration);
+  });
+
+  bgMusic?.addEventListener('timeupdate', () => {
+    if (!bgMusic.duration) return;
+    const progress = (bgMusic.currentTime / bgMusic.duration) * 100;
+    if (musicSeek) musicSeek.value = String(progress);
+    if (musicCurrentTime) musicCurrentTime.textContent = formatTime(bgMusic.currentTime);
+    if (musicDuration) musicDuration.textContent = formatTime(bgMusic.duration);
+  });
+
+  bgMusic?.addEventListener('play', () => updateMusicUI(true));
+  bgMusic?.addEventListener('pause', () => updateMusicUI(false));
+
+  musicSeek?.addEventListener('input', () => {
+    if (!bgMusic || !bgMusic.duration) return;
+    bgMusic.currentTime = (Number(musicSeek.value) / 100) * bgMusic.duration;
+  });
+
+  musicVolume?.addEventListener('input', () => {
+    if (!bgMusic) return;
+    bgMusic.volume = Number(musicVolume.value);
+  });
+
+  /* =========================================================
+     3. CUENTA REGRESIVA EN TIEMPO REAL (25 DE DICIEMBRE)
+     ========================================================= */
+  const daysEl = document.getElementById('cd-days');
+  const hoursEl = document.getElementById('cd-hours');
+  const minutesEl = document.getElementById('cd-minutes');
+  const secondsEl = document.getElementById('cd-seconds');
+  const statusEl = document.getElementById('countdown-status');
+
+  function getTargetChristmasDate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    // 25 de diciembre a las 10:00 AM hora de Bolivia (UTC-4)
+    const targetThisYear = new Date(`${year}-12-25T10:00:00-04:00`);
+    const endOfChristmasDay = new Date(`${year}-12-25T23:59:59-04:00`);
+
+    if (now > endOfChristmasDay) {
+      return new Date(`${year + 1}-12-25T10:00:00-04:00`);
+    }
+    return targetThisYear;
+  }
+
+  const targetDate = getTargetChristmasDate();
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate.getTime() - now.getTime();
+
+    if (diff <= 0) {
+      if (daysEl) daysEl.textContent = '00';
+      if (hoursEl) hoursEl.textContent = '00';
+      if (minutesEl) minutesEl.textContent = '00';
+      if (secondsEl) secondsEl.textContent = '00';
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = '¡Hoy celebramos con alegría la Fiesta del Niño en Zudañez!';
+      }
+      return;
+    }
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* =========================================================
+     4. CONFIRMACIÓN POR WHATSAPP (+591 57433103)
+     ========================================================= */
+  rsvpForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const nameInput = document.getElementById('guest-name');
+    const countSelect = document.getElementById('guest-count');
+    const noteInput = document.getElementById('guest-note');
+
+    const guestName = nameInput?.value.trim() || 'Invitado';
+    const guestCount = countSelect?.value || '1 persona';
+    const guestNote = noteInput?.value.trim();
+
+    let message =
+      `🎄 *Confirmación - Fiesta del Niño* 🎄\n` +
+      `Hola *Mirza Salinas Castillo* (Grupo Zudañences de Corazón ❤️),\n` +
+      `Confirmo con mucha alegría nuestra asistencia para este *25 de diciembre* en Zudañez:\n\n` +
+      `👤 *Nombre:* ${guestName}\n` +
+      `👥 *Asistentes:* ${guestCount}\n` +
+      `📍 *Lugar:* Salón Copa, Calle Padilla #45`;
+
+    if (guestNote) {
+      message += `\n💌 *Mensaje:* ${guestNote}`;
+    }
+
+    const whatsappUrl = `https://wa.me/59157433103?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  });
+
+  /* =========================================================
+     5. GUARDAR EN CALENDARIO (.ICS) Y COMPARTIR
+     ========================================================= */
+  calendarBtn?.addEventListener('click', () => {
+    const eventYear = targetDate.getFullYear();
+    // 10:00 AM UTC-4 = 14:00 UTC | 23:00 PM UTC-4 = 03:00 UTC del día 26
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Grupo Zudanences de Corazon//Fiesta del Nino//ES',
+      'BEGIN:VEVENT',
+      `UID:fiesta-del-nino-${eventYear}@zudanencesdecorazon`,
+      `DTSTAMP:${eventYear}1201T120000Z`,
+      `DTSTART:${eventYear}1225T140000Z`,
+      `DTEND:${eventYear}1226T030000Z`,
+      'SUMMARY:Fiesta del Niño — Grupo Zudañences de Corazón ❤️',
+      'DESCRIPTION:10:00 AM Misa (Iglesia San Juan Bautista) | 11:00 AM Recorrido con Sikuris Intocables | 13:00 PM Chocolatada con Minis Zudañences de Corazón | 14:00 PM Almuerzo | 16:00 PM Fiesta Bailable con Zonqhoy Bolivia y Grupo Zuyawar.',
+      'LOCATION:Salón Copa, Calle Padilla #45, Zudañez - Sucre, Bolivia',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Fiesta-del-Nino-Zudanez.ics';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showToast('Evento descargado para tu calendario');
+  });
+
+  shareBtn?.addEventListener('click', async () => {
+    const shareData = {
+      title: 'Fiesta del Niño — Grupo Zudañences de Corazón ❤️',
+      text: 'Te invitamos a celebrar la Fiesta del Niño este 25 de diciembre en Zudañez – Sucre (Salón Copa, Calle Padilla #45).',
+      url: window.location.href
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch {
+        // Usuario canceló o navegador no lo completó
+      }
+    }
+
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Enlace de invitación copiado al portapapeles');
+        return;
+      } catch {
+        // Fallback
+      }
+    }
+
+    showToast('Copia la dirección de esta página para compartirla');
+  });
+
+  /* =========================================================
+     6. PARTÍCULAS SUAVES DE NIEVE Y DESTELLOS DORADOS
+     ========================================================= */
+  const canvas = document.getElementById('snow-canvas');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const particleCount = 42;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    for (let i = 0; i < particleCount; i++) {
+      const isGold = i % 3 === 0;
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 1,
+        speedY: Math.random() * 0.65 + 0.25,
+        speedX: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.5 + 0.25,
+        color: isGold ? '244, 214, 120' : '255, 255, 255'
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        if (p.y > canvas.height + 5) {
+          p.y = -5;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x > canvas.width + 5) p.x = -5;
+        if (p.x < -5) p.x = canvas.width + 5;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    requestAnimationFrame(animateParticles);
+  }
+});

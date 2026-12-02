@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Invitación — Fiesta del Niño | Grupo Zudañences de Corazón</title>
+  <meta name="description" content="Invitación oficial a la Fiesta del Niño del Grupo Zudañences de Corazón. 25 de diciembre en Zudañez - Sucre, Salón Copa Calle Padilla #45.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="gate-active">
+
+  <!-- Snowfall / Gold Sparkles Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden Audio Element for Navidad Sobredosis -->
+  <audio id="bg-music" preload="metadata" loop>
+    <source src="navidada%20sobredosis.mp3" type="audio/mpeg">
+    Tu navegador no soporta la reproducción de audio.
+  </audio>
+
+  <!-- =========================================================
+       SECTOR DE INICIO: SOBRE INTERACTIVO
+       ========================================================= -->
+  <section id="envelope-gate" class="envelope-gate" aria-label="Apertura de invitación">
+    <!-- Esquinas decorativas -->
+    <img src="esquina.png" alt="" class="gate-corner gate-corner--tl" aria-hidden="true">
+    <img src="esquina.png" alt="" class="gate-corner gate-corner--tr" aria-hidden="true">
+    <img src="esquina.png" alt="" class="gate-corner gate-corner--bl" aria-hidden="true">
+    <img src="esquina.png" alt="" class="gate-corner gate-corner--br" aria-hidden="true">
+
+    <div class="gate-content">
+      <div class="gate-pretitle">
+        <span class="badge-pill">25 de Diciembre · Zudañez – Sucre</span>
+      </div>
+
+      <h1 class="gate-heading">Fiesta del Niño</h1>
+      <p class="gate-subtitle">Grupo Zudañences de Corazón <span aria-hidden="true">❤️</span></p>
+
+      <!-- Sobre interactivo usando sobre.png -->
+      <button id="open-envelope-btn" class="envelope-wrapper" type="button" aria-label="Presione aquí para abrir la invitación">
+        <div class="envelope-glow" aria-hidden="true"></div>
+        <img src="sobre.png" alt="Sobre navideño de invitación" class="envelope-img">
+
+        <!-- Texto centrado dentro del tarjetón blanco de sobre.png -->
+        <div class="envelope-card-text">
+          <span class="envelope-eyebrow">Tienes una invitación especial</span>
+          <span class="envelope-title">Navidad en Familia</span>
+          <span class="envelope-cta">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Presione aquí para ver la invitación
+          </span>
+        </div>
+      </button>
+
+      <p class="gate-hint">Toca el sobre para abrir los detalles y escuchar la música navideña</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL DE LA INVITACIÓN
+       ========================================================= -->
+  <main id="invitation-main" class="invitation-main" hidden>
+
+    <!-- Barra de navegación rápida -->
+    <nav class="sticky-nav" aria-label="Navegación de la invitación">
+      <div class="nav-inner">
+        <a href="#inicio" class="nav-brand">Zudañences de Corazón ❤️</a>
+        <div class="nav-links">
+          <a href="#autoridades">Pasantes</a>
+          <a href="#programa">Programa</a>
+          <a href="#grupos">Grupos</a>
+          <a href="#musica">Música</a>
+          <a href="#ubicacion">Ubicación</a>
+          <a href="#confirmacion" class="nav-cta">Confirmar</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Guirnalda superior fija en el inicio del pergamino -->
+    <header id="inicio" class="hero-section">
+      <div class="hero-garland-wrap" aria-hidden="true">
+        <img src="adorno.png" alt="" class="hero-garland">
+      </div>
+
+      <div class="container">
+        <div class="invitation-sheet">
+          <!-- 4 Esquinas navideñas adornando el tarjetón principal -->
+          <img src="esquina.png" alt="" class="sheet-corner sheet-corner--tl" aria-hidden="true">
+          <img src="esquina.png" alt="" class="sheet-corner sheet-corner--tr" aria-hidden="true">
+          <img src="esquina.png" alt="" class="sheet-corner sheet-corner--bl" aria-hidden="true">
+          <img src="esquina.png" alt="" class="sheet-corner sheet-corner--br" aria-hidden="true">
+
+          <div class="hero-bells">
+            <img src="campana.png" alt="Campanas navideñas" class="bells-img">
+          </div>
+
+          <p class="hero-kicker">Con inmensa alegría, fe y tradición te invitamos a celebrar la</p>
+          <h1 class="hero-title">Fiesta del Niño</h1>
+          <h2 class="hero-group">Grupo Zudañences de Corazón <span aria-hidden="true">❤️</span></h2>
+
+          <div class="date-ribbon">
+            <span class="date-ribbon-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              25 de Diciembre
+            </span>
+            <span class="date-sep" aria-hidden="true">✦</span>
+            <span class="date-ribbon-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Zudañez – Sucre
+            </span>
+          </div>
+
+          <!-- Frase navideña -->
+          <blockquote class="hero-quote">
+            “Que la estrella del Niño Jesús ilumine cada hogar, renueve nuestra fe y nos reúna en un abrazo de alegría, hermandad y tradición zudañense.”
+          </blockquote>
+
+          <!-- Cuenta regresiva en tiempo real -->
+          <div class="countdown-box" aria-label="Cuenta regresiva para el 25 de diciembre">
+            <p class="countdown-label">Faltan para celebrar junto al Niño Jesús</p>
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="countdown-item">
+                <span class="countdown-value" id="cd-days">00</span>
+                <span class="countdown-unit">Días</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="cd-hours">00</span>
+                <span class="countdown-unit">Horas</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="cd-minutes">00</span>
+                <span class="countdown-unit">Minutos</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="cd-seconds">00</span>
+                <span class="countdown-unit">Segundos</span>
+              </div>
+            </div>
+            <p class="countdown-status" id="countdown-status" hidden></p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#confirmacion" class="btn btn-primary">Confirmar Asistencia</a>
+            <button id="calendar-btn" type="button" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Guardar Fecha (.ics)
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         PASANTES Y NUEVOS ALFÉRECES
+         ========================================================= -->
+    <section id="autoridades" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <img src="campana.png" alt="" class="section-crest" aria-hidden="true">
+          <span class="section-eyebrow">Con devoción y cariño</span>
+          <h2 class="section-title">Anfitriones de la Fiesta</h2>
+        </div>
+
+        <div class="honorees-grid">
+          <!-- Pasantes -->
+          <article class="ornate-card">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tl" aria-hidden="true">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tr" aria-hidden="true">
+            <div class="ornate-card-inner">
+              <div class="role-icon" aria-hidden="true">★</div>
+              <h3 class="role-title">Pasantes</h3>
+              <div class="gold-divider" aria-hidden="true"></div>
+              <ul class="names-list">
+                <li>Kirsi Prudencio</li>
+                <li>Harold Halcón</li>
+                <li>Rómulo Prudencio y familia</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Nuevos Alféreces -->
+          <article class="ornate-card">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tl" aria-hidden="true">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tr" aria-hidden="true">
+            <div class="ornate-card-inner">
+              <div class="role-icon" aria-hidden="true">✦</div>
+              <h3 class="role-title">Nuevos Alféreces</h3>
+              <div class="gold-divider" aria-hidden="true"></div>
+              <ul class="names-list">
+                <li>Mirza Salinas</li>
+                <li>Paola Pozo</li>
+                <li>Crescencio Barriga y Familia</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor con adorno.png -->
+    <div class="garland-divider" aria-hidden="true">
+      <img src="adorno.png" alt="" class="garland-divider-img">
+    </div>
+
+    <!-- =========================================================
+         PROGRAMA DE ACTIVIDADES
+         ========================================================= -->
+    <section id="programa" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">25 de Diciembre · Zudañez</span>
+          <h2 class="section-title">Programa de la Celebración</h2>
+          <p class="section-lead">Cada momento está pensado para compartir nuestra fe, música y alegría en comunidad.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">10:00 AM</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3>Santa Misa</h3>
+              <p>Celebración eucarística en honor al Niño Jesús en la <strong>Iglesia San Juan Bautista</strong>.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">11:00 AM</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3>Recorrido Tradicional</h3>
+              <p>Recorrido por las calles de nuestro querido pueblo <strong>Zudañez</strong> acompañados con los <strong>Sikuris Intocables</strong>.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">13:00 PM</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3>Chocolatada Navideña</h3>
+              <p>Compartir dulce y lleno de alegría junto a los <strong>Minis Zudañences de Corazón ❤️</strong>.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">14:00 PM</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3>Almuerzo de Confraternización</h3>
+              <p>Mesa fraterna para disfrutar en familia en el <strong>Salón Copa</strong> (Calle Padilla #45).</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">16:00 PM</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3>Gran Fiesta Bailable</h3>
+              <p>Tarde y noche de música y baile acompañados de los grupos <strong>Zonqhoy Bolivia</strong> y <strong>Grupo Zuyawar</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GRUPOS MUSICALES (IMÁGENES Y VIDEO)
+         ========================================================= -->
+    <section id="grupos" class="section-block section-dark-band">
+      <div class="container">
+        <div class="section-header section-header--light">
+          <img src="campana.png" alt="" class="section-crest" aria-hidden="true">
+          <span class="section-eyebrow">Alegría y Folclore en Vivo</span>
+          <h2 class="section-title">Nuestros 3 Grupos Musicales</h2>
+          <p class="section-lead">Acompañando el recorrido tradicional y nuestra gran fiesta bailable.</p>
+        </div>
+
+        <div class="groups-grid">
+          <!-- Grupo 1: Sikuris Intocables (Video) -->
+          <article class="group-card group-card--featured">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tl" aria-hidden="true">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tr" aria-hidden="true">
+            <div class="group-media-frame group-media-frame--video">
+              <video id="sikuris-video" controls playsinline preload="metadata">
+                <source src="grupomusical_intocables.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de video.
+              </video>
+            </div>
+            <div class="group-body">
+              <span class="group-badge">11:00 AM · Recorrido por Zudañez</span>
+              <h3 class="group-name">Sikuris Intocables</h3>
+              <p class="group-desc">Acompañando con el sonido ancestral de las zampoñas y bombos el recorrido por las calles de nuestro querido pueblo Zudañez.</p>
+            </div>
+          </article>
+
+          <!-- Grupo 2: Zonqhoy Bolivia (Imagen) -->
+          <article class="group-card">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tl" aria-hidden="true">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tr" aria-hidden="true">
+            <div class="group-media-frame group-media-frame--light">
+              <img src="grupomusical2.jpeg" alt="Logotipo oficial del grupo Zonqhoy Bolivia" loading="lazy">
+            </div>
+            <div class="group-body">
+              <span class="group-badge">16:00 PM · Fiesta Bailable</span>
+              <h3 class="group-name">Zonqhoy Bolivia</h3>
+              <p class="group-desc">Ritmo, energía y música boliviana para encender la pista de baile en honor al Niño Jesús.</p>
+            </div>
+          </article>
+
+          <!-- Grupo 3: Grupo Zuyawar (Imagen) -->
+          <article class="group-card">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tl" aria-hidden="true">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tr" aria-hidden="true">
+            <div class="group-media-frame group-media-frame--dark">
+              <img src="grupomusical1.jpeg" alt="Fotografía de los integrantes del Grupo Zuyawar" loading="lazy">
+            </div>
+            <div class="group-body">
+              <span class="group-badge">16:00 PM · Fiesta Bailable</span>
+              <h3 class="group-name">Grupo Zuyawar</h3>
+              <p class="group-desc">“Un solo sentimiento” — poniendo el corazón en cada melodía para celebrar juntos hasta el anochecer.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTOR DE MÚSICA NAVIDEÑA
+         ========================================================= -->
+    <section id="musica" class="section-block">
+      <div class="container">
+        <div class="music-panel">
+          <img src="esquina.png" alt="" class="card-corner card-corner--tl" aria-hidden="true">
+          <img src="esquina.png" alt="" class="card-corner card-corner--tr" aria-hidden="true">
+          <img src="esquina.png" alt="" class="card-corner card-corner--bl" aria-hidden="true">
+          <img src="esquina.png" alt="" class="card-corner card-corner--br" aria-hidden="true">
+
+          <div class="music-panel-content">
+            <div class="music-disc" id="music-disc" aria-hidden="true">
+              <img src="campana.png" alt="">
+            </div>
+
+            <div class="music-info">
+              <span class="section-eyebrow">Ambiente Musical de la Fiesta</span>
+              <h2 class="music-title">Navidad Sobredosis</h2>
+              <p class="music-subtitle">Reproduce la melodía oficial de nuestra invitación mientras exploras los detalles del evento.</p>
+
+              <div class="music-controls">
+                <button id="music-play-btn" type="button" class="btn-play" aria-label="Reproducir o pausar música">
+                  <svg id="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                  <svg id="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" hidden aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                  </svg>
+                  <span id="music-play-label">Reproducir Música</span>
+                </button>
+
+                <div class="equalizer" id="equalizer" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="music-progress-wrap">
+                <span id="music-current-time" class="time-label">0:00</span>
+                <input id="music-seek" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción">
+                <span id="music-duration" class="time-label">0:00</span>
+              </div>
+
+              <div class="music-volume-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volumen de la música">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         UBICACIÓN Y MAPA
+         ========================================================= -->
+    <section id="ubicacion" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">¿Dónde nos encontramos?</span>
+          <h2 class="section-title">Salón Copa — Zudañez, Sucre</h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-details ornate-card">
+            <img src="esquina.png" alt="" class="card-corner card-corner--tl" aria-hidden="true">
+            <div class="ornate-card-inner location-inner">
+              <div class="location-item">
+                <div class="loc-icon" aria-hidden="true">⛪</div>
+                <div>
+                  <h3>Misa de Inicio (10:00 AM)</h3>
+                  <p>Iglesia San Juan Bautista · Zudañez</p>
+                </div>
+              </div>
+
+              <div class="location-item">
+                <div class="loc-icon" aria-hidden="true">📍</div>
+                <div>
+                  <h3>Recepción, Almuerzo y Fiesta</h3>
+                  <p><strong>Salón Copa</strong><br>Calle Padilla #45 · Zudañez – Sucre</p>
+                </div>
+              </div>
+
+              <div class="location-item">
+                <div class="loc-icon" aria-hidden="true">📅</div>
+                <div>
+                  <h3>Fecha</h3>
+                  <p>Viernes 25 de Diciembre de 2026</p>
+                </div>
+              </div>
+
+              <a href="https://www.google.com/maps?q=-19.1202255,-64.7002971&z=17&hl=es" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Abrir Ubicación en Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="location-map-wrap">
+            <iframe
+              title="Ubicación del Salón Copa en Google Maps"
+              src="https://maps.google.com/maps?q=-19.1202255,-64.7002971&z=17&hl=es&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor con adorno.png -->
+    <div class="garland-divider" aria-hidden="true">
+      <img src="adorno.png" alt="" class="garland-divider-img">
+    </div>
+
+    <!-- =========================================================
+         CONFIRMACIÓN DE ASISTENCIA (WHATSAPP)
+         ========================================================= -->
+    <section id="confirmacion" class="section-block">
+      <div class="container">
+        <div class="rsvp-card">
+          <img src="esquina.png" alt="" class="sheet-corner sheet-corner--tl" aria-hidden="true">
+          <img src="esquina.png" alt="" class="sheet-corner sheet-corner--tr" aria-hidden="true">
+          <img src="esquina.png" alt="" class="sheet-corner sheet-corner--bl" aria-hidden="true">
+          <img src="esquina.png" alt="" class="sheet-corner sheet-corner--br" aria-hidden="true">
+
+          <div class="rsvp-header">
+            <img src="campana.png" alt="" class="section-crest" aria-hidden="true">
+            <span class="section-eyebrow">Será un honor contar contigo</span>
+            <h2 class="section-title">Confirmación de Asistencia</h2>
+            <p class="rsvp-contact-person">
+              Encargada: <strong>Mirza Salinas Castillo</strong><br>
+              <span>Grupo Zudañences de Corazón ❤️ · Tel / WhatsApp: <a href="tel:+59157433103">+591 57433103</a></span>
+            </p>
+          </div>
+
+          <form id="rsvp-form" class="rsvp-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="guest-name">Tu Nombre o Familia</label>
+                <input type="text" id="guest-name" name="guestName" placeholder="Ej. Familia Pérez" required>
+              </div>
+
+              <div class="form-field">
+                <label for="guest-count">Cantidad de Personas</label>
+                <select id="guest-count" name="guestCount">
+                  <option value="1 persona">1 persona</option>
+                  <option value="2 personas" selected>2 personas</option>
+                  <option value="3 personas">3 personas</option>
+                  <option value="4 personas">4 personas</option>
+                  <option value="5 o más personas">5 o más personas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="guest-note">Mensaje o Saludo Navideño (Opcional)</label>
+              <textarea id="guest-note" name="guestNote" rows="3" placeholder="¡Ahí estaremos celebrando con alegría junto al Niño Jesús!"></textarea>
+            </div>
+
+            <div class="rsvp-actions">
+              <button type="submit" class="btn btn-whatsapp btn-full">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.531-.156.141-.313.297-.141.609.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.25.688-.156.281.094 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                </svg>
+                Confirmar Asistencia por WhatsApp (+591 57433103)
+              </button>
+
+              <button id="share-btn" type="button" class="btn btn-outline btn-full">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                Compartir Invitación
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PIE DE PÁGINA
+         ========================================================= -->
+    <footer class="site-footer">
+      <div class="container">
+        <img src="campana.png" alt="" class="footer-bells" aria-hidden="true">
+        <p class="footer-title">¡Feliz Navidad y Próspero Año Nuevo!</p>
+        <p class="footer-sub">Te esperamos con el corazón abierto · <strong>Grupo Zudañences de Corazón ❤️</strong></p>
+        <p class="footer-meta">25 de Diciembre · Salón Copa, Calle Padilla #45 · Zudañez – Sucre</p>
+      </div>
+    </footer>
+
+    <!-- Reproductor flotante compacto -->
+    <div id="floating-player" class="floating-player" hidden>
+      <button id="floating-toggle-btn" type="button" class="floating-toggle-btn" aria-label="Reproducir o pausar música navideña">
+        <span class="floating-disc" id="floating-disc" aria-hidden="true">🎵</span>
+        <span class="floating-text">
+          <strong>Navidad Sobredosis</strong>
+          <small id="floating-status">Pausado</small>
+        </span>
+      </button>
+    </div>
+
+    <!-- Toast de notificación -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
